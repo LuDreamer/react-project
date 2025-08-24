@@ -1,29 +1,26 @@
-// import { useEffect, useRef } from "react";
+// import type { ChangeEvent } from "react";
 
 // function App() {
-//   const inputRef = useRef<HTMLInputElement>(null);
+//   function onChange(event: ChangeEvent<HTMLInputElement>) {
+//     console.log(event.target.value);
+//   }
 
-//   useEffect(() => {
-//     setTimeout(() => {
-//       console.log(inputRef.current?.value);
-//     }, 2000);
-//   }, []);
-
-//   return <input defaultValue={"guang"} ref={inputRef} />;
+//   return <input defaultValue={"guang"} onChange={onChange} />;
 // }
 
 // export default App;
-import { type ChangeEvent, useState } from "react";
+import { useEffect, useRef } from "react";
 
 function App() {
-  const [value] = useState("guang");
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  function onChange(event: ChangeEvent<HTMLInputElement>) {
-    console.log(event.target.value);
-    // setValue(event.target.value);
-  }
+  useEffect(() => {
+    setTimeout(() => {
+      console.log(inputRef.current?.value);
+    }, 2000);
+  }, []);
 
-  return <input value={value} onChange={onChange} />;
+  return <input defaultValue={"guang"} ref={inputRef} />;
 }
 
 export default App;

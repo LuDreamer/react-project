@@ -1,11 +1,12 @@
-// import { useEffect, useState } from 'react';
+// import { useEffect, useState } from "react";
 
 // function App() {
 //   const [count, setCount] = useState(0);
 
 //   useEffect(() => {
 //     setInterval(() => {
-//       setCount(prevCount => prevCount + 1); // 从参数获取最新 state
+//       console.log(count);
+//       setCount(count + 1);
 //     }, 1000);
 //   }, []);
 
@@ -13,22 +14,33 @@
 // }
 
 // export default App;
+import { Reducer, useEffect, useReducer } from "react";
 
-import { useEffect, useState } from 'react';
+interface Action {
+  type: "add" | "minus";
+  num: number;
+}
+
+function reducer(state: number, action: Action) {
+  switch (action.type) {
+    case "add":
+      return state + action.num;
+    case "minus":
+      return state - action.num;
+  }
+  return state;
+}
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [count, dispatch] = useReducer(reducer, 0);
 
   useEffect(() => {
     console.log(count);
-    const timer = setInterval(() => {
-      setCount(count + 1);
-    }, 1000);
 
-    return () => {
-      clearInterval(timer); // 清理定时器
-    };
-  }, [count]); // 依赖 count，变化时重新执行 effect
+    setInterval(() => {
+      dispatch({ type: "add", num: 1 });
+    }, 1000);
+  }, []);
 
   return <div>{count}</div>;
 }

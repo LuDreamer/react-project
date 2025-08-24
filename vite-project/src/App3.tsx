@@ -1,113 +1,14 @@
-// import { type ChangeEvent, useState } from "react";
-
-// interface CalendarProps {
-//   defaultValue?: Date;
-//   onChange?: (date: Date) => void;
-// }
-// function Calendar(props: CalendarProps) {
-//   const { defaultValue = new Date(), onChange } = props;
-
-//   const [value, setValue] = useState(defaultValue);
-
-//   function changeValue(date: Date) {
-//     setValue(date);
-//     onChange?.(date);
-//   }
-
-//   return (
-//     <div>
-//       {value.toLocaleDateString()}
-//       <div
-//         onClick={() => {
-//           changeValue(new Date("2024-5-1"));
-//         }}
-//       >
-//         2023-5-1
-//       </div>
-//       <div
-//         onClick={() => {
-//           changeValue(new Date("2024-5-2"));
-//         }}
-//       >
-//         2023-5-2
-//       </div>
-//       <div
-//         onClick={() => {
-//           changeValue(new Date("2024-5-3"));
-//         }}
-//       >
-//         2023-5-3
-//       </div>
-//     </div>
-//   );
-// }
-
-// function App() {
-//   return (
-//     <Calendar
-//       defaultValue={new Date("2024-5-1")}
-//       onChange={(date) => {
-//         console.log(date.toLocaleDateString());
-//       }}
-//     />
-//   );
-// }
-
-// export default App;
-
-import { type ChangeEvent, useEffect, useState } from "react";
-
-interface CalendarProps {
-  value: Date;
-  onChange?: (date: Date) => void;
-}
-function Calendar(props: CalendarProps) {
-  const { value, onChange } = props;
-
-  function changeValue(date: Date) {
-    onChange?.(date);
-  }
-
-  return (
-    <div>
-      {value.toLocaleDateString()}
-      <div
-        onClick={() => {
-          changeValue(new Date("2024-5-1"));
-        }}
-      >
-        2023-5-1
-      </div>
-      <div
-        onClick={() => {
-          changeValue(new Date("2024-5-2"));
-        }}
-      >
-        2023-5-2
-      </div>
-      <div
-        onClick={() => {
-          changeValue(new Date("2024-5-3"));
-        }}
-      >
-        2023-5-3
-      </div>
-    </div>
-  );
-}
+import { type ChangeEvent, useState } from "react";
 
 function App() {
-  const [value, setValue] = useState(new Date("2024-5-1"));
+  const [value, setValue] = useState("guang");
 
-  return (
-    <Calendar
-      value={value}
-      onChange={(date) => {
-        console.log(date.toLocaleDateString());
-        setValue(date);
-      }}
-    />
-  );
+  function onChange(event: ChangeEvent<HTMLInputElement>) {
+    console.log(event.target.value);
+    setValue(event.target.value.toUpperCase());
+  }
+
+  return <input value={value} onChange={onChange} />;
 }
 
 export default App;

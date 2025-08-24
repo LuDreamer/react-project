@@ -1,36 +1,53 @@
 import { Reducer, useReducer } from "react";
-
+import { produce } from "immer";
 interface Data {
-    result: number;
+  a: {
+    c: {
+      e: number;
+      f: number;
+    };
+    d: number;
+  };
+  b: number;
 }
 
 interface Action {
-    type: 'add' | 'minus',
-    num: number
+  type: "add";
+  num: number;
 }
-function reducer(state: Data, action: Action) {
 
-    switch(action.type) {
-        case 'add':
-            return {
-                result: state.result + action.num
-            }
-        case 'minus': 
-            return {
-                result: state.result - action.num
-            }
-    }
-    return state;
+function reducer(state: Data, action: Action): Data {
+  switch (action.type) {
+    case "add":
+      return produce(state, (state) => {
+        state.a.c.e += action.num;
+      });
+      // return {
+      //   ...state,
+      //   a: {
+      //     ...state.a,
+      //     c: {
+      //       ...state.a.c,
+      //       e: state.a.c.e + action.num,
+      //     },
+      //   },
+      // };
+    default:
+      return state;
+  }
 }
 
 function App() {
-  const [res, dispatch] = useReducer(reducer, { result: 0});
+ 
+  const [res, dispatch] = useReducer(reducer, "zero", (param) => ({
+    a: { c: { e: 0, f: 0 }, d: 0 },
+    b: 0,
+  }));
 
   return (
     <div>
-        <div onClick={() => dispatch({ type: 'add', num: 2 })}>加</div>
-        <div onClick={() => dispatch({ type: 'minus', num: 1 })}>减</div>
-        <div>{res.result}</div>
+      <div onClick={() => dispatch({ type: "add", num: 2 })}>加</div>
+      <div>{JSON.stringify(res)}</div>
     </div>
   );
 }

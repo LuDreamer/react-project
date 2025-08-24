@@ -5,7 +5,7 @@ async function queryData() {
     setTimeout(() => {
       resolve(666);
     }, 2000);
-  })
+  });
   return data;
 }
 
@@ -13,15 +13,19 @@ function App() {
   const [num, setNum] = useState(0);
 
   useLayoutEffect(() => {
-    queryData().then(data => {
+    queryData().then((data) => {
       setNum(data);
-    })
+    });
   }, []);
 
   return (
-    <div onClick={(e) => {
-      setNum((prevNum) => prevNum + 1)
-    }}>{num}</div>
+    <div
+      onClick={(e) => {
+        setNum((prevNum) => prevNum + 1);
+      }}
+    >
+      {num}
+    </div>
   );
 }
 

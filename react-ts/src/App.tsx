@@ -1,7 +1,7 @@
 // App.tsx 中关于 JSX 类型的示例
 interface AaaProps {
   name: string;
-  content?: React.ReactElement; // 或 React.ReactNode
+  content?: React.ReactNode; // 或 React.ReactNode
 }
 
 function Aaa(props: AaaProps) {
@@ -10,7 +10,7 @@ function Aaa(props: AaaProps) {
 
 function App() {
   return <div>
-    <Aaa name="guang" content={<span>content</span>}></Aaa>
+    <Aaa name="guang" content={null}></Aaa>
   </div>
 }
 

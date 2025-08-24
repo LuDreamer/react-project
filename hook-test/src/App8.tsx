@@ -1,36 +1,39 @@
-import { memo, useState, useCallback, FC } from "react";
+import { count } from "console";
+import { memo, useCallback, useEffect, useState,useMemo } from "react";
 
-// 1. 定义组件的props类型
-interface BbbProps {
-  onClick: () => void; // 明确指定onClick是一个无参数无返回值的函数
-}
+function Aaa() {
+  const [, setNum] = useState(1);
 
-// 2. 使用 React.FC 和 memo 组合
-const MemoBbb: FC<BbbProps> = memo(function Bbb({ onClick }) {
-  console.log('Bbb 渲染');
-  return <div onClick={onClick}>点击</div>;
-});
+  const [count, setCount] = useState(2);
 
-function App() {
-  const [count, setCount] = useState(0);
-  
-  // 3. 使用 useCallback 缓存函数引用
-  // 空依赖数组确保函数引用不变
-  const handleClick = useCallback(() => {
-    console.log('点击事件');
+  useEffect(() => {
+    setInterval(() => {
+      setNum(Math.random());
+    }, 2000);
   }, []);
 
+const bbbCallback = useCallback(function () {
+  // xxx
+}, []);
+  const count2 = useMemo(() => {
+    return count * 10;
+  }, [count]);
   return (
     <div>
-      <button onClick={() => setCount(c => c + 1)}>
-        更新次数: {count}
-      </button>
-      {/* 
-        4. 传递类型安全的props 
-        MemoBbb 只有在 onClick 变化时才会重渲染
-      */}
-      <MemoBbb onClick={handleClick} />
+      <MemoBbb count={count2}></MemoBbb>
     </div>
   );
 }
-export default App;
+
+interface BbbProps {
+  count: number;
+}
+
+function Bbb(props: BbbProps) {
+  console.log("bbb render" + props.count);
+  return <h2>{props.count}</h2>;
+}
+
+const MemoBbb = memo(Bbb);
+
+export default Aaa;

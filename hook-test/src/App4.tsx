@@ -1,39 +1,88 @@
-import { useReducer } from "react";
+// // import { useEffect, useRef } from "react";
 
-// 定义状态类型
-interface Data {
-  result: number;
+// // function App() {
+// //   const inputRef = useRef<HTMLInputElement>(null);
+
+// //   useEffect(() => {
+// //     inputRef.current?.focus();
+// //   });
+
+// //   return (
+// //     <div>
+// //       <input ref={inputRef}></input>
+// //       {/* ref保存input引用 */}
+// //     </div>
+// //   );
+// // }
+
+// // export default App;
+// import { useRef, useState } from "react";
+
+// function App() {
+//   const numRef = useRef<number>(0);
+//   const [, forceRender] = useState(0);
+
+//   return (
+//     <div>
+//       <div
+//         onClick={() => {
+//           numRef.current += 1;
+//           forceRender(Math.random());
+//         }}
+//       >
+//         {/* {numRef.current} */}
+//       </div>
+//     </div>
+//   );
+// }
+
+// export default App;
+import { useRef } from "react";
+import { useEffect } from "react";
+import React from "react";
+import { useImperativeHandle } from "react";
+
+interface RefProps {
+  aaa: () => void;
 }
 
-// 定义操作类型
-interface Action {
-  type: 'add' | 'minus';
-  num: number;
-}
+const Guang: React.ForwardRefRenderFunction<RefProps> = (props, ref) => {
+  const inputRef = useRef<HTMLInputElement>(null);
 
-// reducer 处理函数（集中管理状态更新逻辑）
-function reducer(state: Data, action: Action) {
-  switch(action.type) {
-    case 'add': 
-      return { result: state.result + action.num };
-    case 'minus': 
-      return { result: state.result - action.num };
-    default:
-      return state;
-  }
-}
-
-function App() {
-  // 使用 useReducer 管理复杂状态
-  const [res, dispatch] = useReducer(reducer, { result: 0 });
+  useImperativeHandle(
+    ref,
+    () => {
+      return {
+        aaa() {
+          inputRef.current?.focus();
+        },
+      };
+    },
+    [inputRef]
+  );
 
   return (
     <div>
-      {/* 通过 dispatch 发送操作指令 */}
-      <div onClick={() => dispatch({ type: 'add', num: 2 })}>加</div>
-      <div onClick={() => dispatch({ type: 'minus', num: 1 })}>减</div>
-      <div>{res.result}</div>
+      <input ref={inputRef}></input>
+    </div>
+  );
+};
+
+const WrapedGuang = React.forwardRef(Guang);
+
+function App() {
+  const ref = useRef<RefProps>(null);
+
+  useEffect(() => {
+    console.log("ref", ref.current);
+    ref.current?.aaa();
+  }, []);
+
+  return (
+    <div className='App'>
+      <WrapedGuang ref={ref} />
     </div>
   );
 }
+
 export default App;

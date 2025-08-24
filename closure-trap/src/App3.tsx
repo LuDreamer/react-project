@@ -1,27 +1,29 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useState, useRef, useLayoutEffect } from "react";
 
-function useInterval(fn: Function, time: number) {
-  const ref = useRef(fn);
-  ref.current = fn;
+function useInterval(fn: Function, delay?: number | null) {
+  const callbackFn = useRef(fn);
 
-  // 修正：为 useRef 指定初始值 null，并明确泛型类型
-  let cleanUpFnRef = useRef<Function | null>(null);
-  
-  const clean = useCallback(() => {
-    cleanUpFnRef.current?.();
-  }, []);
+  useLayoutEffect(() => {
+    callbackFn.current = fn;
+  });
 
   useEffect(() => {
-    const timer = setInterval(() => ref.current(), time);
+    const timer = setInterval(() => callbackFn.current(), delay || 0);
 
-    cleanUpFnRef.current = () => {
-      clearInterval(timer);
-    };
-
-    return clean;
-  }, [time]); // 建议添加 time 作为依赖，确保延迟时间变化时重新创建定时器
-
-  return clean;
+    return () => clearInterval(timer);
+  }, []);
 }
 
-export default useInterval;
+function App() {
+  const [count, setCount] = useState(0);
+
+  const updateCount = () => {
+    setCount(count + 1);
+  };
+
+  useInterval(updateCount, 1000);
+
+  return <div>{count}</div>;
+}
+
+export default App;
